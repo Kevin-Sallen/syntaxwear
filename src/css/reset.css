@@ -1,0 +1,107 @@
+/*
+ * Modern CSS reset baseado no reset do Andy Bell.
+ * O reset remove os estilos inconsistentes do navegador sem impor
+ * decisões visuais ao restante da aplicação.
+ */
+
+/* Box sizing rules */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Remove margens padrão dos elementos mais comuns */
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd {
+    margin: 0;
+}
+
+/* Remover estilos de listas sem semântica visual */
+ul[role='list'],
+ol[role='list'] {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Rolagem suave quando o usuário não pediu redução de movimento */
+html:focus-within {
+    scroll-behavior: smooth;
+}
+
+/* Defaults essenciais para o documento */
+html {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    line-height: 1.5;
+    text-rendering: optimizeSpeed;
+}
+
+/* Links sem classe recebem uma sublinha mais legível */
+a:not([class]) {
+    text-decoration-skip-ink: auto;
+}
+
+/* Imagens e elementos de mídia não estouram o container */
+img,
+picture,
+svg,
+video,
+canvas {
+    display: block;
+    max-width: 100%;
+}
+
+/* Controles de formulário herdam a tipografia do projeto */
+input,
+button,
+textarea,
+select {
+    font: inherit;
+}
+
+/* Evita que textos longos quebrem o layout */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    overflow-wrap: break-word;
+}
+
+/* Botões e links continuam indicando que são interativos */
+button,
+[role='button'],
+a {
+    cursor: pointer;
+}
+
+/* Respeita usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+    html:focus-within {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
